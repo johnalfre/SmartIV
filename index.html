@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>IV Fluid Status</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <style>
+        body { font-family: Arial; text-align: center; margin-top: 50px; }
+        h1 { color: #333; }
+        #status { font-size: 2em; color: #007BFF; }
+    </style>
+</head>
+<body>
+    <h1>IV Fluid Status</h1>
+    <div id="status">No data yet</div>
+
+    <script>
+        async function fetchStatus() {
+            try {
+                const response = await fetch('status.json?cache=' + new Date().getTime());
+                const data = await response.json();
+                document.getElementById('status').innerText = `Remaining Volume: ${data.volume} ml`;
+            } catch (e) {
+                console.log('Error fetching status:', e);
+            }
+        }
+
+        setInterval(fetchStatus, 2000); // refresh every 2 sec
+        fetchStatus();
+    </script>
+</body>
+</html>
